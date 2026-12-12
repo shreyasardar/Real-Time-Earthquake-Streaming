@@ -182,3 +182,34 @@ pytest -q
 ## Team
 
 Group 20 — Real-Time Earthquake & Aftershock Detection Using Streaming Data.
+
+
+
+## Performance Benchmarks
+
+The platform was evaluated across six dimensions: Kafka ingestion throughput, processing latency, clustering scalability, detector quality, ML prediction performance, and historical data quality.
+
+### Key Results
+
+| Metric | Result |
+|---|---:|
+| Kafka ingestion throughput | 12,640+ events/sec |
+| Average benchmark processing latency | 24.21 sec |
+| Clustering speedup at 10K events | 29.55× |
+| Clustering throughput at 100K events | 15,314 events/sec |
+| Detector precision against reference | 99.05% |
+| Detector recall against reference | 71.39% |
+| ML model MAE improvement | 6.41% |
+| Historical data retention | 100% |
+
+### Benchmark Highlights
+
+- **Kafka:** Successfully replayed 136,891 historical earthquake events with zero producer-reported failures.
+- **Clustering:** BallTree-based spatial indexing reduced execution time by 96.62% compared with the original implementation at 10,000 events.
+- **Detector evaluation:** Achieved an F1-score of 82.98% against a simplified Gardner–Knopoff reference implementation.
+- **Machine learning:** Achieved a 6.41% MAE reduction over a mean baseline, although further improvements are needed.
+- **Data quality:** All 136,891 historical records passed the measured validation and deduplication rules.
+
+> **Note:** These are benchmark results under specific experimental conditions. Detector metrics measure agreement with an internal reference, and the ML target is a rule-defined proxy rather than verified aftershock ground truth. The 1M-event scalability benchmark is still pending.
+
+For detailed methodology, experimental configurations, results, and limitations, see **[Performance and Evaluation Report](docs/benchmarks/BENCHMARK_REPORT.md)**.
